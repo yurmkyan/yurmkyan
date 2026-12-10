@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Yuri Mkrtchyan — Portfolio</title>
+  <meta name="description" content="Portfolio of Yuri Mkrtchyan — web developer, designer and musician from Sevan, Armenia." />
+  <script>
+    /* Apply saved theme before first paint (no flash). Dark is the default look. */
+    (function(){
+      var t = 'dark';
+      try { t = localStorage.getItem('ym-theme') || 'dark'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <style>
+    :root{
+      --bg:#080A0F;
+      --card:#121722;
+      --line:rgba(255,255,255,.09);
+      --line-strong:rgba(255,255,255,.14);
+      --text:#F6F8FB;
+      --text-soft:#C3CBD6;
+      --muted:#98A2B3;
+      --lead:#B8C0CD;
+      --lead-2:#AEB7C5;
+      --accent:#6C7CFF;
+      --cyan:#52E5FF;
+      --cyan-text:#52E5FF;
+      --ink:#0B1020;
+      --tint:rgba(255,255,255,.03);
+      --nav-bg:rgba(8,10,15,.68);
+      --float-bg:rgba(13,17,26,.8);
+      --visual-bg:#0B0F17;
+      --browser-bg:#0F1420;
+      --portrait-bg:#0D111A;
+      --music-bg:linear-gradient(135deg,#111722,#0B0F17);
+      --light-bg:#F2F5F8;
+      --glow-1:rgba(108,124,255,.12);
+      --glow-2:rgba(82,229,255,.08);
+      --shadow:rgba(0,0,0,.3);
+      --radius:24px;
+      --max:1200px;
+      color-scheme:dark;
+    }
+    html[data-theme="light"]{
+      --bg:#F5F7FB;
+      --card:#FFFFFF;
+      --line:rgba(11,16,32,.10);
+      --line-strong:rgba(11,16,32,.16);
+      --text:#0B1020;
+      --text-soft:#3A4456;
+      --muted:#5B6678;
+      --lead:#4E5969;
+      --lead-2:#4E5969;
+      --accent:#4C5CF0;
+      --cyan:#52E5FF;
+      --cyan-text:#0B7F9E;
+      --tint:rgba(11,16,32,.035);
+      --nav-bg:rgba(255,255,255,.76);
+      --float-bg:rgba(255,255,255,.88);
+      --visual-bg:#EEF2F8;
+      --browser-bg:#FFFFFF;
+      --portrait-bg:#FFFFFF;
+      --music-bg:linear-gradient(135deg,#FFFFFF,#E9EFFA);
+      --light-bg:#E7ECF5;
+      --glow-1:rgba(108,124,255,.14);
+      --glow-2:rgba(82,229,255,.16);
+      --shadow:rgba(11,16,32,.14);
+      color-scheme:light;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 15% 10%, var(--glow-1), transparent 26%),
+        radial-gradient(circle at 85% 18%, var(--glow-2), transparent 20%),
+        var(--bg);
+      color:var(--text);
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Noto Sans Armenian", sans-serif;
+      line-height:1.6;
+      overflow-x:hidden;
+      transition:background-color .3s ease,color .3s ease;
+    }
+    .photo{
+      border-radius: 20px;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .wrap{width:min(var(--max), calc(100% - 48px)); margin:0 auto}
+
+    nav{
+      position:sticky; top:14px; z-index:50;
+      width:min(1240px, calc(100% - 28px));
+      margin:14px auto 0;
+      border:1px solid var(--line);
+      background:var(--nav-bg);
+      backdrop-filter:blur(18px);
+      border-radius:18px;
+    }
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:12px 14px 12px 20px;
+    }
+    .brand{font-weight:800;letter-spacing:-.04em;font-size:24px}
+    .brand span{color:var(--cyan-text)}
+    .nav-links{display:flex;gap:26px;color:var(--text-soft);font-size:14px}
+    .nav-links a:hover{color:var(--text)}
+    .nav-right{display:flex;align-items:center;gap:10px}
+    .controls{display:flex;align-items:center;gap:8px}
+    .seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--tint)}
+    .seg button{
+      border:0;background:none;color:var(--text-soft);font:700 12px/1 inherit;font-family:inherit;
+      padding:9px 10px;border-radius:9px;cursor:pointer;transition:.2s ease
+    }
+    .seg button:hover{color:var(--text)}
+    .seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+    .icon-btn{
+      width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
+      background:var(--tint);color:var(--text);cursor:pointer;font-size:17px;line-height:1;
+      display:inline-grid;place-items:center;transition:.2s ease
+    }
+    .icon-btn:hover{transform:translateY(-1px);border-color:var(--line-strong)}
+    .seg button:focus-visible,.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      min-height:48px;padding:0 18px;border-radius:14px;
+      border:1px solid var(--line);font-weight:700;
+      transition:.25s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),var(--cyan));
+      color:#071018;border:none; box-shadow:0 10px 34px rgba(82,229,255,.18);
+    }
+    .btn-ghost{background:var(--tint)}
+
+    section{padding:110px 0}
+    .eyebrow{
+      text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:800;
+      color:var(--cyan-text);margin-bottom:16px
+    }
+    h1,h2,h3,p{margin-top:0}
+    h1{
+      font-size:clamp(56px,7vw,104px);
+      line-height:.92;letter-spacing:-.065em;margin-bottom:28px;
+      max-width:930px
+    }
+    h2{
+      font-size:clamp(40px,5vw,70px);
+      line-height:1;letter-spacing:-.055em;margin-bottom:22px
+    }
+    h3{font-size:26px;letter-spacing:-.03em}
+    .lead{font-size:19px;color:var(--lead);max-width:720px}
+
+    /* Russian / Armenian: longer words, so slightly smaller headings and looser tracking */
+    html[lang="ru"] h1, html[lang="hy"] h1{font-size:clamp(42px,5.4vw,80px);line-height:1.02;letter-spacing:-.03em}
+    html[lang="ru"] h2, html[lang="hy"] h2{font-size:clamp(32px,4.2vw,56px);line-height:1.08;letter-spacing:-.025em}
+    html[lang="ru"] h3, html[lang="hy"] h3{letter-spacing:-.01em}
+    html[lang="hy"] h1{font-size:clamp(38px,4.6vw,68px)}
+    html[lang="ru"] .contact h2, html[lang="hy"] .contact h2{font-size:clamp(40px,6vw,84px)}
+
+    .hero{
+      min-height:calc(100vh - 90px);
+      display:flex;align-items:center;
+      padding-top:70px
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.22fr .78fr;gap:60px;align-items:center
+    }
+    .hero-name{
+      display:inline-flex;align-items:center;gap:10px;
+      font-size:14px;font-weight:800;margin-bottom:18px;color:var(--text-soft)
+    }
+    .status-dot{width:9px;height:9px;border-radius:50%;background:#5BFF9A;box-shadow:0 0 20px rgba(91,255,154,.7)}
+    .hero-actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+    .tag{
+      border:1px solid var(--line);background:var(--tint);
+      padding:8px 12px;border-radius:999px;font-size:13px;color:var(--text-soft)
+    }
+
+    .portrait-shell{
+      position:relative;min-height:620px;border-radius:32px;overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)),
+        radial-gradient(circle at 50% 30%, rgba(108,124,255,.28), transparent 44%),
+        var(--portrait-bg);
+      border:1px solid var(--line);
+    }
+    .portrait-placeholder{
+      position:absolute;inset:26px;border-radius:24px;
+      border:1px dashed var(--line-strong);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      color:#7F8998;text-align:center;padding:30px
+    }
+    .floating{
+      position:absolute;border:1px solid var(--line);background:var(--float-bg);
+      backdrop-filter:blur(14px);border-radius:14px;padding:12px 14px;font-size:13px;
+      box-shadow:0 12px 35px var(--shadow)
+    }
+    .f1{top:34px;left:16px}
+    .f2{right:16px;top:150px;max-width:70%}
+    .f3{left:16px;bottom:44px}
+    .code-accent{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;color:var(--cyan-text)}
+
+    .stats{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:42px
+    }
+    .stat{
+      border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--tint)
+    }
+    .stat b{font-size:32px;display:block;letter-spacing:-.04em}
+    .stat span{font-size:13px;color:var(--muted)}
+
+    .light{
+      background:var(--light-bg);color:var(--ink);transition:background-color .3s ease
+    }
+    .light .lead{color:#4E5969}
+    .light .eyebrow{color:#4C63FF}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:start}
+    .about-card{
+      border:1px solid rgba(11,16,32,.09);
+      border-radius:26px;padding:28px;background:white;
+      box-shadow:0 22px 70px rgba(11,16,32,.08)
+    }
+    .about-card .row{
+      display:flex;justify-content:space-between;gap:18px;padding:15px 0;
+      border-bottom:1px solid rgba(11,16,32,.08)
+    }
+    .about-card .row:last-child{border-bottom:none}
+    .about-card span{color:#687386}
+    .about-card b{font-size:15px;text-align:right}
+    .light .stat{border-color:rgba(11,16,32,.09);background:rgba(255,255,255,.55)}
+    .light .stat span{color:#687386}
+
+    .langs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+    .lang{border:1px solid rgba(11,16,32,.09);border-radius:18px;padding:18px 20px;background:white}
+    .lang b{display:block;font-size:20px;letter-spacing:-.02em}
+    .lang span{font-size:13px;color:#687386}
+
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+    .skill-card{
+      border:1px solid var(--line);background:var(--card);border-radius:var(--radius);
+      padding:28px;min-height:260px;position:relative;overflow:hidden
+    }
+    .skill-card::after{
+      content:"";position:absolute;width:170px;height:170px;border-radius:50%;
+      right:-70px;bottom:-70px;background:radial-gradient(circle, rgba(82,229,255,.12), transparent 70%)
+    }
+    .skill-no{font-size:12px;color:var(--cyan-text);font-weight:800;letter-spacing:.14em}
+    .skill-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+    .skill-tags span{
+      padding:7px 10px;border:1px solid var(--line);border-radius:10px;
+      font-size:12px;color:var(--text-soft)
+    }
+
+    .projects{display:grid;gap:22px;margin-top:44px}
+    .project{
+      display:grid;grid-template-columns:1.02fr .98fr;
+      border:1px solid var(--line);background:var(--card);border-radius:30px;overflow:hidden
+    }
+    .project.reverse{grid-template-columns:.98fr 1.02fr}
+    .project-copy{padding:38px}
+    .project-index{font-size:12px;color:var(--cyan-text);font-weight:800;letter-spacing:.14em}
+    .project-copy h3{font-size:36px;margin:10px 0 14px}
+    .project-copy p{color:var(--lead-2)}
+    .project-meta{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+    .project-meta span{
+      border:1px solid var(--line);border-radius:999px;padding:7px 10px;font-size:12px;color:var(--text-soft)
+    }
+    .project-link{font-weight:800;display:inline-flex;gap:8px}
+    .project-visual{
+      min-height:420px;background:var(--visual-bg);position:relative;display:grid;place-items:center;padding:28px
+    }
+    .browser{
+      width:100%;max-width:560px;border:1px solid var(--line-strong);
+      background:var(--browser-bg);border-radius:18px;box-shadow:0 30px 70px var(--shadow);overflow:hidden
+    }
+    .browser-top{height:38px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 12px}
+    .dot{width:8px;height:8px;border-radius:50%;background:#5E6876}
+
+    /* Real project screenshots */
+    .browser-screenshot{display:block;width:100%;height:auto}
+    .bohem-stack{display:grid;gap:14px;width:100%}
+    .bohem-stack .browser{max-width:none}
+    .project-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+    .project-shot{display:block;overflow:hidden;border:1px solid var(--line-strong);border-radius:14px;background:var(--card);transition:transform .2s ease,border-color .2s ease}
+    .project-shot:hover{transform:translateY(-3px);border-color:rgba(82,229,255,.5)}
+    .project-shot img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--visual-bg)}
+    .project-shot-title{display:block;padding:9px 11px;font-size:12px;font-weight:700;color:var(--text)}
+
+    .areg-wrap{display:grid;grid-template-columns:1fr 1.12fr;gap:16px;width:100%;align-items:center}
+    .areg-wrap img{
+      border-radius:18px;border:1px solid var(--line);
+      background:white;box-shadow:0 20px 50px var(--shadow)
+    }
+
+    .school-bell-wrap{display:grid;grid-template-columns:1fr 1.12fr;gap:16px;width:100%;align-items:center}
+    .school-bell-wrap img{
+      border-radius:18px;border:1px solid var(--line);
+      background:white;box-shadow:0 20px 50px var(--shadow)
+    }
+
+    .timeline{margin-top:42px;border-left:1px solid rgba(11,16,32,.14);padding-left:28px}
+    .time-item{position:relative;padding:0 0 34px}
+    .time-item::before{
+      content:"";position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;
+      background:var(--accent);box-shadow:0 0 0 5px rgba(108,124,255,.12)
+    }
+    .time-item .when{font-size:12px;color:#748094;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+    .time-item h3{margin:5px 0 6px}
+    .time-item p{color:#556173;margin:0}
+    .venue-list{margin:14px 0 0;padding-left:18px;color:#556173}
+    .venue-list li{margin:8px 0;font-size:15px}
+    .venue-list b{color:var(--ink)}
+
+    .music-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch}
+    .music-main{
+      border:1px solid var(--line);border-radius:28px;padding:38px;min-height:420px;
+      background:
+        radial-gradient(circle at 20% 20%,rgba(108,124,255,.17),transparent 35%),
+        var(--music-bg);
+      display:flex;flex-direction:column;justify-content:flex-end
+    }
+    .instrument-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .instrument{
+      border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card)
+    }
+    .instrument strong{font-size:22px;display:block}
+    .instrument span{color:var(--muted);font-size:13px}
+
+    .contact{
+      text-align:center;padding:120px 0 140px
+    }
+    .contact h2{font-size:clamp(56px,8vw,110px);max-width:1000px;margin:0 auto 30px}
+    .contact .lead{margin:0 auto}
+    .contact-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+    .footer{
+      border-top:1px solid var(--line);padding:28px 0;color:#7F8998;font-size:13px;
+      display:flex;justify-content:space-between;gap:20px
+    }
+
+    @media(max-width:960px){
+      .nav-links{display:none}
+      .hero-grid,.about-grid,.project,.project.reverse,.music-grid{grid-template-columns:1fr}
+      .portrait-shell{min-height:520px}
+      .stats{grid-template-columns:1fr 1fr}
+      .skills-grid{grid-template-columns:1fr}
+      .langs{grid-template-columns:1fr 1fr}
+      .project.reverse .project-copy{order:1}
+      .project.reverse .project-visual{order:2}
+    }
+    @media(max-width:620px){
+      .wrap{width:min(var(--max), calc(100% - 28px))}
+      section{padding:82px 0}
+      .nav-inner{padding:10px 10px 10px 16px}
+      .nav-inner .btn{display:none}
+      h1{font-size:54px}
+      html[lang="ru"] h1, html[lang="hy"] h1{font-size:38px}
+      .stats,.instrument-list,.langs{grid-template-columns:1fr}
+      .project-copy{padding:26px}
+      .project-visual{min-height:320px;padding:18px}
+      .areg-wrap{grid-template-columns:1fr}
+      .footer{flex-direction:column}
+      .f1{left:12px}.f2{right:12px}.f3{left:12px}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#home">YM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#experience" data-i18n="nav.exp">Experience</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" data-lang="hy" aria-pressed="false">ՀԱՅ</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch theme">☀</button>
+      </div>
+      <a class="btn btn-primary" href="#contact" data-i18n="nav.cta">Let's talk ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-name"><span class="status-dot"></span> <span data-i18n="hero.name">YURI MKRTCHYAN · ARMENIA</span></div>
+      <h1 data-i18n="hero.h1">I build digital experiences that work and feel right.</h1>
+      <p class="lead" data-i18n="hero.lead">Web developer &amp; designer from Sevan, Armenia — building websites and interfaces with HTML, CSS, JavaScript, PHP and SQL, and always learning something new.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work" data-i18n="hero.cta1">View my work ↘</a>
+        <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">Contact me</a>
+      </div>
+      <div class="hero-tags">
+        <span class="tag" data-i18n="tag.dev">Developer</span>
+        <span class="tag" data-i18n="tag.design">Designer</span>
+        <span class="tag" data-i18n="tag.music">Musician</span>
+        <span class="tag" data-i18n="tag.hosp">Hospitality</span>
+      </div>
+    </div>
+
+    <div class="portrait-shell">
+      <div class="portrait-placeholder">
+        <img src="photo_2026-10-14_09-40-39.jpg" class="photo" alt="Yuri Mkrtchyan">
+      </div>
+      <div class="floating f1"><span class="code-accent">&lt;developer /&gt;</span></div>
+      <div class="floating f2" data-i18n="hero.f2"><b>7 YEARS</b><br><span style="color:#8F99A8">coding journey</span></div>
+      <div class="floating f3">HTML · CSS · JS · PHP · SQL</div>
+    </div>
+  </div>
+</header>
+
+<section class="light" id="about">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="about.eyebrow">About me</div>
+    <div class="about-grid">
+      <div>
+        <h2 data-i18n="about.h2">More than just code.</h2>
+        <p class="lead" data-i18n="about.lead">I'm Yuri Mkrtchyan, an 18-year-old web developer and designer from Sevan, studying Programming at Sevan Multifunctional State College. I finished school with honors and I'm on track to graduate college with a red diploma (with honors).</p>
+        <p data-i18n="about.p1">I've been exploring programming for around 7 years — starting as a hobby and gradually turning it into real project work. I wouldn't call myself a hardcore specialist in one stack: I'm a curious generalist who knows a bit of a lot — hardware, coding and 3D — backed by a solid grounding in mathematics and physics. Frontend is my strongest direction, and I handle backend logic with PHP and SQL.</p>
+        <p data-i18n="about.p2">Languages are another thing I enjoy. Russian and Armenian are my native languages, I can hold a conversation in English, and I understand the gist of Ukrainian when it's spoken to me. It's one reason my projects tend to be multilingual.</p>
+        <p data-i18n="about.p3">Outside technology, I play keys in the band Gamma, I train and help with coaching at VOMA Sevan (shooting and endurance), and I have nearly two years of hospitality experience at four venues around Lake Sevan. That mix taught me creativity, discipline, communication and how to stay effective under pressure.</p>
+      </div>
+      <div class="about-card">
+        <div class="row"><span data-i18n="card.edu">Education</span><b data-i18n="card.eduv">Sevan Multifunctional State College</b></div>
+        <div class="row"><span data-i18n="card.prog">Program</span><b data-i18n="card.progv">Programming · graduating with honors</b></div>
+        <div class="row"><span data-i18n="card.lang">Languages</span><b data-i18n="card.langv">Armenian · Russian · English</b></div>
+        <div class="row"><span data-i18n="card.fe">Frontend</span><b>8 / 10</b></div>
+        <div class="row"><span data-i18n="card.be">Backend</span><b>6 / 10</b></div>
+        <div class="row"><span data-i18n="card.ds">Design</span><b>7 / 10</b></div>
+        <div class="row"><span>GitHub</span><b>github.com/yurmkyan</b></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>07+</b><span data-i18n="stat.1">Years coding</span></div>
+      <div class="stat"><b>03</b><span data-i18n="stat.2">Main disciplines</span></div>
+      <div class="stat"><b>04</b><span data-i18n="stat.3">Instruments played</span></div>
+      <div class="stat"><b>02+</b><span data-i18n="stat.4">Years in hospitality</span></div>
+    </div>
+
+    <div class="langs">
+      <div class="lang"><b data-i18n="l.hy">Armenian</b><span data-i18n="l.native">Native</span></div>
+      <div class="lang"><b data-i18n="l.ru">Russian</b><span data-i18n="l.native2">Native</span></div>
+      <div class="lang"><b data-i18n="l.en">English</b><span data-i18n="l.conv">Conversational</span></div>
+      <div class="lang"><b data-i18n="l.uk">Ukrainian</b><span data-i18n="l.und">Understand when spoken</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="skills.eyebrow">Capabilities</div>
+    <h2 data-i18n="skills.h2">Skills that connect ideas to execution.</h2>
+    <p class="lead" data-i18n="skills.lead">Development is the core, design shapes the experience, and real-world service experience helps me understand people.</p>
+
+    <div class="skills-grid">
+      <article class="skill-card">
+        <div class="skill-no" data-i18n="skills.n1">01 · DEVELOPMENT</div>
+        <h3 data-i18n="skills.t1">Build for the web.</h3>
+        <p class="lead" style="font-size:16px" data-i18n="skills.d1">Responsive interfaces, backend logic and database-driven solutions.</p>
+        <div class="skill-tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>SQL</span><span>MySQL</span>
+        </div>
+      </article>
+      <article class="skill-card">
+        <div class="skill-no" data-i18n="skills.n2">02 · DESIGN</div>
+        <h3 data-i18n="skills.t2">Shape the visual layer.</h3>
+        <p class="lead" style="font-size:16px" data-i18n="skills.d2">UI layouts, branding, graphics and visual content.</p>
+        <div class="skill-tags">
+          <span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>Premiere Pro</span>
+        </div>
+      </article>
+      <article class="skill-card">
+        <div class="skill-no" data-i18n="skills.n3">03 · TOOLS</div>
+        <h3 data-i18n="skills.t3">Ship and organize.</h3>
+        <p class="lead" style="font-size:16px" data-i18n="skills.d3">Version control, publishing and everyday productivity workflows.</p>
+        <div class="skill-tags">
+          <span>Git</span><span>GitHub</span><span>Office</span><span>GitHub Pages</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="work.eyebrow">Selected work</div>
+    <h2 data-i18n="work.h2">Things I've designed, developed and brought to life.</h2>
+
+    <div class="projects">
+
+      <article class="project reverse">
+        <div class="project-visual">
+          <div class="bohem-stack">
+            <div class="browser">
+              <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+              <a href="assets/bohem-dark-hy.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Bohem dark theme screenshot">
+                <img class="browser-screenshot" src="assets/bohem-dark-hy.jpg" alt="bohem.am — dark theme, Armenian version, hero section" loading="lazy">
+              </a>
+            </div>
+            <div class="browser">
+              <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+              <a href="assets/bohem-light-fr.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Bohem light theme screenshot">
+                <img class="browser-screenshot" src="assets/bohem-light-fr.jpg" alt="bohem.am — light theme, French version, 'What awaits you' section" loading="lazy">
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="project-copy">
+          <div class="project-index" data-i18n="p1.idx">PROJECT 01 · WEB</div>
+          <h3>Bohem Studio–Teahouse</h3>
+          <p data-i18n="p1.d">Website for Bohem, an art studio and tea house in Sevan, open since 2017 — a place I also worked at as a waiter. I designed and built it end to end: a hand-made, playful look (polaroids, tape, stickers), four languages — Armenian, Russian, English and French — and a light / dark theme switch.</p>
+          <div class="project-meta">
+            <span data-i18n="m.ui">UI Design</span><span data-i18n="m.fe">Frontend</span><span data-i18n="m.multi">Multilingual</span><span data-i18n="m.theme">Dark / Light theme</span>
+          </div>
+          <a class="project-link" href="https://bohem.am" target="_blank" rel="noopener noreferrer" data-i18n="live">Live website ↗</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-copy">
+          <div class="project-index" data-i18n="p2.idx">PROJECT 02 · WEB</div>
+          <h3>UpSide Digital Menu</h3>
+          <p data-i18n="p2.d">A complete digital restaurant menu experience designed and developed from scratch. I handled the visual interface, frontend logic and publishing.</p>
+          <div class="project-meta">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span data-i18n="m.ui2">UI Design</span><span>GitHub Pages</span>
+          </div>
+          <a class="project-link" href="https://upside-menu.github.io/" target="_blank" data-i18n="live2">Live website ↗</a>
+        </div>
+        <div class="project-visual">
+          <div class="browser">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <a href="assets/upside-menu.png" target="_blank" rel="noopener noreferrer" aria-label="View UpSide menu screenshot">
+              <img class="browser-screenshot" src="assets/upside-menu.png" alt="UpSide Digital Menu — multilingual restaurant menu screenshot" loading="lazy">
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reverse">
+        <div class="project-visual">
+          <div class="school-bell-wrap">
+            <img src="assets/school-bell.jpg" alt="School-Bell Interface">
+            <img src="assets/school-bell-2.jpg" alt="School-Bell Interface">
+          </div>
+        </div>
+        <div class="project-copy">
+          <div class="project-index" data-i18n="p3.idx">PROJECT 03 · IOT / WEB</div>
+          <h3>ESP32 School Bell</h3>
+          <p data-i18n="p3.d">A Wi‑Fi controlled school bell system with a browser-based interface for scheduling, manual testing and physical relay control.</p>
+          <div class="project-meta">
+            <span>ESP32</span><span>Arduino</span><span>C++</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <span class="project-link" data-i18n="p3.l">Hardware + Software</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-copy">
+          <div class="project-index" data-i18n="p4.idx">PROJECT 04 · BRANDING</div>
+          <h3>AREG Food Identity</h3>
+          <p data-i18n="p4.d">Visual identity for a local food business, including the logo and promotional business-card design inspired by Armenian cuisine.</p>
+          <div class="project-meta">
+            <span data-i18n="p4.m1">Logo Design</span><span>Illustrator</span><span data-i18n="p4.m3">Business Card</span><span data-i18n="p4.m4">Brand Identity</span>
+          </div>
+        </div>
+        <div class="project-visual">
+          <div class="areg-wrap">
+            <img src="assets/areg-logo.png" alt="AREG logo">
+            <img src="assets/areg-card.jpg" alt="AREG business card">
+          </div>
+        </div>
+      </article>
+
+      <article class="project reverse">
+        <div class="project-visual">
+          <div class="project-shots">
+            <a class="project-shot" href="assets/guess-number.png" target="_blank" rel="noopener noreferrer" aria-label="View Guess the Number screenshot">
+              <img src="assets/guess-number.png" alt="Guess the Number PHP game screenshot" loading="lazy">
+              <span class="project-shot-title" data-i18n="s.guess">Guess the Number</span>
+            </a>
+            <a class="project-shot" href="assets/calculator.png" target="_blank" rel="noopener noreferrer" aria-label="View Calculator screenshot">
+              <img src="assets/calculator.png" alt="PHP calculator screenshot" loading="lazy">
+              <span class="project-shot-title" data-i18n="s.calc">Calculator</span>
+            </a>
+            <a class="project-shot" href="assets/multiplication-table.png" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic Table screenshot">
+              <img src="assets/multiplication-table.png" alt="Dynamic multiplication table PHP application screenshot" loading="lazy">
+              <span class="project-shot-title" data-i18n="s.table">Dynamic Table</span>
+            </a>
+            <a class="project-shot" href="assets/seasons.png" target="_blank" rel="noopener noreferrer" aria-label="View Season Finder screenshot">
+              <img src="assets/seasons.png" alt="Season Finder PHP application screenshot" loading="lazy">
+              <span class="project-shot-title" data-i18n="s.season">Season Finder</span>
+            </a>
+          </div>
+        </div>
+        <div class="project-copy">
+          <div class="project-index" data-i18n="p5.idx">PROJECT 05 · PHP LAB</div>
+          <h3>PHP Mini Applications</h3>
+          <p data-i18n="p5.d">A collection of interactive exercises created while exploring PHP fundamentals, sessions, conditions, loops and frontend/backend interaction.</p>
+          <div class="project-meta">
+            <span>PHP</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span data-i18n="p5.m5">Sessions</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="light" id="experience">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="exp.eyebrow">Experience</div>
+    <h2 data-i18n="exp.h2">Technology, people and real-world responsibility.</h2>
+
+    <div class="timeline">
+      <div class="time-item">
+        <div class="when" data-i18n="e1.when">24 April 2026</div>
+        <h3 data-i18n="e1.h">Won the annual VOMA Armenia shooting &amp; endurance competition</h3>
+        <p data-i18n="e1.p">First place with my team among all VOMA branches across Armenia.</p>
+      </div>
+      <div class="time-item">
+        <div class="when" data-i18n="e2.when">2025 — Present</div>
+        <h3 data-i18n="e2.h">Assistant to the coach · VOMA Sevan</h3>
+        <p data-i18n="e2.p">Helping run training sessions at VOMA (Art of Survival) in Sevan — an informal, hands-on role.</p>
+      </div>
+      <div class="time-item">
+        <div class="when" data-i18n="e3.when">2024 — Present</div>
+        <h3 data-i18n="e3.h">Waiter · Hospitality in Sevan</h3>
+        <p data-i18n="e3.p">Four venues around Lake Sevan — customer service, teamwork, responsibility and working effectively under pressure.</p>
+        <ul class="venue-list">
+          <li data-i18n="v1"><b>Bohem Studio–Teahouse</b> — art studio and tea house, open since 2017: Armenian teas, food, live music and workshops. Also the site I built (Project 01).</li>
+          <li data-i18n="v2"><b>Bashinjaghyan</b> — hotel and tea-house restaurant on the shore of Lake Sevan, with Armenian and European cuisine.</li>
+          <li data-i18n="v3"><b>Londa</b> — bar-restaurant at the Best Western Bohemian Resort by the lake, with an Armenian and European menu.</li>
+          <li data-i18n="v4"><b>UpSide Beach &amp; More</b> — a beach venue on the shore of Lake Sevan.</li>
+        </ul>
+      </div>
+      <div class="time-item">
+        <div class="when" data-i18n="e4.when">1 April 2023 — Present</div>
+        <h3 data-i18n="e4.h">Keyboardist · band Gamma</h3>
+        <p data-i18n="e4.p">Playing keys in the band Gamma at VOMA Sevan.</p>
+      </div>
+      <div class="time-item">
+        <div class="when" data-i18n="e5.when">7-year journey</div>
+        <h3 data-i18n="e5.h">Programming</h3>
+        <p data-i18n="e5.p">Started as a hobby, then gradually moved toward complete web, backend and IoT projects.</p>
+      </div>
+      <div class="time-item">
+        <div class="when" data-i18n="e6.when">Education · graduating 2027</div>
+        <h3 data-i18n="e6.h">Sevan Multifunctional State College</h3>
+        <p data-i18n="e6.p">Programming. School finished with honors; on track for a red diploma — only the coursework and two summer exams remain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="music">
+  <div class="wrap music-grid">
+    <div class="music-main">
+      <div class="eyebrow" data-i18n="mus.eyebrow">Music</div>
+      <h2 data-i18n="mus.h2">When I'm not coding, I'm probably playing something.</h2>
+      <p class="lead" data-i18n="mus.lead">Music is another way I think about structure, rhythm, timing and creativity. Since 1 April 2023 I've been playing keys in the band Gamma at VOMA Sevan.</p>
+    </div>
+    <div class="instrument-list">
+      <div class="instrument"><strong data-i18n="i.piano">Piano / Keys</strong><span data-i18n="i.piano.d">Band Gamma · since 2023</span></div>
+      <div class="instrument"><strong data-i18n="i.guitar">Guitar</strong><span data-i18n="i.guitar.d">First professional direction</span></div>
+      <div class="instrument"><strong data-i18n="i.drums">Drums</strong><span data-i18n="i.drums.d">Rhythm &amp; coordination</span></div>
+      <div class="instrument"><strong data-i18n="i.bass">Bass</strong><span data-i18n="i.bass.d">Groove &amp; support</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="c.eyebrow">Contact</div>
+    <h2 data-i18n="c.h2">Have an idea? Let's build something.</h2>
+    <p class="lead" data-i18n="c.lead">Open to collaboration, study projects and new creative work.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:Yurimkrtchyan0106@gmail.com" data-i18n="c.email">Email me ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/yurmkyan" target="_blank">GitHub</a>
+      <a class="btn btn-ghost" href="https://instagram.com/Yur.mkyan" target="_blank">Instagram</a>
+      <a class="btn btn-ghost" href="https://t.me/YurMkyan" target="_blank">Telegram</a>
+    </div>
+    <p style="margin-top:28px;color:#7F8998">+374 94 244 018 · +374 99 244 018</p>
+  </div>
+</section>
+
+<div class="wrap footer">
+  <span data-i18n="f.1">© 2026 Yuri Mkrtchyan</span>
+  <span data-i18n="f.2">Designed &amp; built by Yuri.</span>
+</div>
+
+<script src="i18n.js"></script>
+<script>
+  // Soft reveal animation
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.animate(
+          [{opacity:0, transform:'translateY(22px)'},{opacity:1, transform:'translateY(0)'}],
+          {duration:650, easing:'cubic-bezier(.2,.8,.2,1)', fill:'both'}
+        );
+        observer.unobserve(entry.target);
+      }
+    })
+  }, {threshold:.12});
+
+  document.querySelectorAll('section .wrap > *').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
