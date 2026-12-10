@@ -226,8 +226,7 @@
     .light .eyebrow{color:#4C63FF}
     .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:start}
     .about-card{
-      border:1px solid rgba(11,16,32,.09);
-      border-radius:26px;padding:28px;background:white;
+      border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--tint);
       box-shadow:0 22px 70px rgba(11,16,32,.08)
     }
     .about-card .row{
@@ -235,7 +234,7 @@
       border-bottom:1px solid rgba(11,16,32,.08)
     }
     .about-card .row:last-child{border-bottom:none}
-    .about-card span{color:#687386}
+    .about-card span{font-size:13px;color:var(--muted)}
     .about-card b{font-size:15px;text-align:right}
     .light .stat{border-color:rgba(11,16,32,.09);background:rgba(255,255,255,.55)}
     .light .stat span{color:#687386}
@@ -247,7 +246,7 @@
 
     .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
     .skill-card{
-      border:1px solid var(--line);background:var(--card);border-radius:var(--radius);
+      border:0.5px solid var(--text-soft);background:var(--card);border-radius:var(--radius);
       padding:28px;min-height:260px;position:relative;overflow:hidden
     }
     .skill-card::after{
@@ -308,7 +307,7 @@
       background:white;box-shadow:0 20px 50px var(--shadow)
     }
 
-    .timeline{margin-top:42px;border-left:1px solid rgba(11,16,32,.14);padding-left:28px}
+    .timeline{margin-top:42px;border-left:1px solid var(--text-soft);padding-left:28px}
     .time-item{position:relative;padding:0 0 34px}
     .time-item::before{
       content:"";position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;
@@ -428,7 +427,7 @@
   </div>
 </header>
 
-<section class="light" id="about">
+<section id="about">
   <div class="wrap">
     <div class="eyebrow" data-i18n="about.eyebrow">About me</div>
     <div class="about-grid">
@@ -458,10 +457,10 @@
     </div>
 
     <div class="langs">
-      <div class="lang"><b data-i18n="l.hy">Armenian</b><span data-i18n="l.native">Native</span></div>
-      <div class="lang"><b data-i18n="l.ru">Russian</b><span data-i18n="l.native2">Native</span></div>
-      <div class="lang"><b data-i18n="l.en">English</b><span data-i18n="l.conv">Conversational</span></div>
-      <div class="lang"><b data-i18n="l.uk">Ukrainian</b><span data-i18n="l.und">Understand when spoken</span></div>
+      <div class="stat"><b data-i18n="l.hy">Armenian</b><span data-i18n="l.native">Native</span></div>
+      <div class="stat"><b data-i18n="l.ru">Russian</b><span data-i18n="l.native2">Native</span></div>
+      <div class="stat"><b data-i18n="l.en">English</b><span data-i18n="l.conv">Conversational</span></div>
+      <div class="stat"><b data-i18n="l.uk">Ukrainian</b><span data-i18n="l.und">Understand when spoken</span></div>
     </div>
   </div>
 </section>
@@ -626,23 +625,27 @@
   </div>
 </section>
 
-<section class="light" id="experience">
+<section id="experience">
   <div class="wrap">
     <div class="eyebrow" data-i18n="exp.eyebrow">Experience</div>
     <h2 data-i18n="exp.h2">Technology, people and real-world responsibility.</h2>
 
     <div class="timeline">
       <div class="time-item">
+      <div class="skill-card">
         <div class="when" data-i18n="e1.when">24 April 2026</div>
         <h3 data-i18n="e1.h">Won the annual VOMA Armenia shooting &amp; endurance competition</h3>
         <p data-i18n="e1.p">First place with my team among all VOMA branches across Armenia.</p>
       </div>
+      </div>
       <div class="time-item">
+        <div class="skill-card">
         <div class="when" data-i18n="e2.when">2025 — Present</div>
         <h3 data-i18n="e2.h">Assistant to the coach · VOMA Sevan</h3>
         <p data-i18n="e2.p">Helping run training sessions at VOMA (Art of Survival) in Sevan — an informal, hands-on role.</p>
-      </div>
+      </div></div>
       <div class="time-item">
+      <div class="skill-card">
         <div class="when" data-i18n="e3.when">2024 — Present</div>
         <h3 data-i18n="e3.h">Waiter · Hospitality in Sevan</h3>
         <p data-i18n="e3.p">Four venues around Lake Sevan — customer service, teamwork, responsibility and working effectively under pressure.</p>
@@ -652,22 +655,22 @@
           <li data-i18n="v3"><b>Londa</b> — bar-restaurant at the Best Western Bohemian Resort by the lake, with an Armenian and European menu.</li>
           <li data-i18n="v4"><b>UpSide Beach &amp; More</b> — a beach venue on the shore of Lake Sevan.</li>
         </ul>
-      </div>
-      <div class="time-item">
+      </div></div><div class="time-item">
+      <div class="skill-card">
         <div class="when" data-i18n="e4.when">1 April 2023 — Present</div>
         <h3 data-i18n="e4.h">Keyboardist · band Gamma</h3>
         <p data-i18n="e4.p">Playing keys in the band Gamma at VOMA Sevan.</p>
-      </div>
-      <div class="time-item">
+      </div></div><div class="time-item">
+      <div class="skill-card">
         <div class="when" data-i18n="e5.when">7-year journey</div>
         <h3 data-i18n="e5.h">Programming</h3>
         <p data-i18n="e5.p">Started as a hobby, then gradually moved toward complete web, backend and IoT projects.</p>
-      </div>
-      <div class="time-item">
+      </div></div><div class="time-item"></div>
+      <div class="skill-card">
         <div class="when" data-i18n="e6.when">Education · graduating 2027</div>
         <h3 data-i18n="e6.h">Sevan Multifunctional State College</h3>
         <p data-i18n="e6.p">Programming. School finished with honors; on track for a red diploma — only the coursework and two summer exams remain.</p>
-      </div>
+      </div></div>
     </div>
   </div>
 </section>
