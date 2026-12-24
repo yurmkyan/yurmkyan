@@ -370,6 +370,35 @@
       .footer{flex-direction:column}
       .f1{left:12px}.f2{right:12px}.f3{left:12px}
     }
+
+    /* адаптивность */
+    img{max-width:100%}
+    section{scroll-margin-top:110px}
+    h1,h2,h3,p{overflow-wrap:break-word}
+    .hero-grid>*,.about-grid>*,.project>*,.music-grid>*{min-width:0}
+    @media(min-width:621px) and (max-width:960px){
+      .skills-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:960px){
+      .nav-inner{flex-wrap:wrap}
+      .nav-links{display:flex;order:3;width:100%;overflow-x:auto;gap:4px;white-space:nowrap;scrollbar-width:none}
+      .nav-links a{padding:10px 12px}
+    }
+    @media(max-width:620px){
+      section{padding:56px 0}
+      h1,html[lang] h1{font-size:clamp(30px,11vw,54px)}
+      html[lang="ru"] h1,html[lang="hy"] h1{font-size:clamp(24px,8vw,38px)}
+      h2,html[lang] h2{font-size:clamp(22px,7.5vw,40px)}
+      h3{font-size:clamp(20px,7vw,30px)}
+      .about-card .row{flex-wrap:wrap}
+      .about-card .row>*{min-width:0;overflow-wrap:anywhere}
+      .brand{font-size:20px}
+      .project-visual{min-height:0}
+    }
+    @media(max-width:360px){
+      .nav-inner{gap:8px;padding:8px}
+      .f1,.f3{display:none}
+    }
   </style>
 </head>
 <body>
@@ -421,7 +450,7 @@
         <img src="photo_2026-10-14_09-40-39.jpg" class="photo" alt="Yuri Mkrtchyan">
       </div>
       <div class="floating f1"><span class="code-accent">&lt;developer /&gt;</span></div>
-      <div class="floating f2" data-i18n="hero.f2"><b>7 YEARS</b><br><span style="color:#8F99A8">coding journey</span></div>
+      <div class="floating f2" data-i18n="hero.f2"><b>5 YEARS</b><br><span style="color:#8F99A8">coding journey</span></div>
       <div class="floating f3">HTML · CSS · JS · PHP · SQL</div>
     </div>
   </div>
@@ -434,7 +463,7 @@
       <div>
         <h2 data-i18n="about.h2">More than just code.</h2>
         <p class="lead" data-i18n="about.lead">I'm Yuri Mkrtchyan, an 18-year-old web developer and designer from Sevan, studying Programming at Sevan Multifunctional State College. I finished school with honors and I'm on track to graduate college with a red diploma (with honors).</p>
-        <p data-i18n="about.p1">I've been exploring programming for around 7 years — starting as a hobby and gradually turning it into real project work. I wouldn't call myself a hardcore specialist in one stack: I'm a curious generalist who knows a bit of a lot — hardware, coding and 3D — backed by a solid grounding in mathematics and physics. Frontend is my strongest direction, and I handle backend logic with PHP and SQL.</p>
+        <p data-i18n="about.p1">I've been exploring programming for around 5 years — starting as a hobby and gradually turning it into real project work. I wouldn't call myself a hardcore specialist in one stack: I'm a curious generalist who knows a bit of a lot — hardware, coding and 3D — backed by a solid grounding in mathematics and physics. Frontend is my strongest direction, and I handle backend logic with PHP and SQL.</p>
         <p data-i18n="about.p2">Languages are another thing I enjoy. Russian and Armenian are my native languages, I can hold a conversation in English, and I understand the gist of Ukrainian when it's spoken to me. It's one reason my projects tend to be multilingual.</p>
         <p data-i18n="about.p3">Outside technology, I play keys in the band Gamma, I train and help with coaching at VOMA Sevan (shooting and endurance), and I have nearly two years of hospitality experience at four venues around Lake Sevan. That mix taught me creativity, discipline, communication and how to stay effective under pressure.</p>
       </div>
@@ -450,7 +479,7 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>07+</b><span data-i18n="stat.1">Years coding</span></div>
+      <div class="stat"><b>05+</b><span data-i18n="stat.1">Years coding</span></div>
       <div class="stat"><b>03</b><span data-i18n="stat.2">Main disciplines</span></div>
       <div class="stat"><b>04</b><span data-i18n="stat.3">Instruments played</span></div>
       <div class="stat"><b>02+</b><span data-i18n="stat.4">Years in hospitality</span></div>
@@ -621,6 +650,20 @@
         </div>
       </article>
 
+      <article class="project">
+        <div class="project-copy">
+          <div class="project-index" data-i18n="p6.idx">PROJECT 06 · WEB APP</div>
+          <h3>Shop Inventory</h3>
+          <p data-i18n="p6.d">A warehouse app for a small shop: stock with photos and categories, order tracking with an archive, PIN login and encrypted data stored on GitHub.</p>
+          <div class="project-meta"><span>JavaScript</span><span>Web Crypto</span><span>GitHub API</span></div>
+          <a class="project-link" href="https://yurmkyan.github.io/Shop/" target="_blank" rel="noopener noreferrer" data-i18n="live2">Live website ↗</a>
+        </div>
+        <div class="project-visual">
+          <img src="assets/shop.png" alt="Shop Inventory screenshot with demo data" loading="lazy" style="width:100%;height:auto;border-radius:14px">
+        </div>
+      </article>
+
+
     </div>
   </div>
 </section>
@@ -662,7 +705,7 @@
         <p data-i18n="e4.p">Playing keys in the band Gamma at VOMA Sevan.</p>
       </div></div><div class="time-item">
       <div class="skill-card">
-        <div class="when" data-i18n="e5.when">7-year journey</div>
+        <div class="when" data-i18n="e5.when">5-year journey</div>
         <h3 data-i18n="e5.h">Programming</h3>
         <p data-i18n="e5.p">Started as a hobby, then gradually moved toward complete web, backend and IoT projects.</p>
       </div></div><div class="time-item"></div>
